@@ -4,7 +4,7 @@ import PostCard from "@/components/PostCard";
 import StoriesRow from "@/components/StoriesRow";
 import { LightbulbIcon, PeopleIcon, RocketIcon } from "@/components/icons";
 import { getCurrentUser } from "@/lib/session";
-import { feedFor, globalFeed, getUser } from "@/lib/queries";
+import { feedFor, getUser } from "@/lib/queries";
 import { getState } from "@/lib/state";
 
 type SearchParams = { error?: string };
@@ -17,66 +17,59 @@ export default function HomePage({
   const me = getCurrentUser();
 
   if (!me) {
-    const recent = globalFeed(6);
     return (
-      <div className="space-y-10">
-        <section className="pt-6 text-center">
+      <div className="mx-auto max-w-md">
+        <section className="pt-10 text-center sm:pt-16">
+          <div className="mb-10 inline-flex items-center gap-2">
+            <span className="inline-block h-7 w-7 rounded-md bg-zinc-900" />
+            <span className="text-base font-semibold tracking-tight">
+              Builders
+            </span>
+          </div>
+
           <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             Share what
             <br />
             you&apos;re building.
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-zinc-600">
-            Builders is a quiet social feed for the makers among us.
+          <p className="mx-auto mt-4 max-w-sm text-base text-zinc-600">
+            A quiet social feed for the makers among us.
           </p>
 
-          <ul className="mx-auto mt-7 max-w-sm space-y-3 text-left">
+          <ul className="mx-auto mt-10 max-w-xs space-y-4 text-left">
             <li className="flex items-center gap-3 text-sm text-zinc-800">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">
                 <LightbulbIcon />
               </span>
               Post ideas as they spark
             </li>
             <li className="flex items-center gap-3 text-sm text-zinc-800">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                 <RocketIcon />
               </span>
               Drop updates as you ship
             </li>
             <li className="flex items-center gap-3 text-sm text-zinc-800">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700">
                 <PeopleIcon />
               </span>
-              Follow the minds whose work
-              <br className="hidden sm:block" />
-              you find interesting
+              Follow the minds whose work you find interesting
             </li>
           </ul>
 
-          <div className="mx-auto mt-7 flex max-w-xs flex-col gap-2">
+          <div className="mt-10">
             <Link href="/signup" className="btn-primary w-full">
-              Create an account
+              Get started
             </Link>
-            <Link href="/login" className="btn-secondary w-full">
-              Log in
-            </Link>
-            <Link
-              href="/builders"
-              className="mt-1 inline-flex items-center justify-center gap-1 text-sm font-medium text-zinc-700 hover:text-zinc-900"
-            >
-              Browse builders <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">
-            Recent activity
-          </h2>
-          <div className="space-y-3">
-            {recent.map((p) => (
-              <PostCard key={p.id} post={p} />
-            ))}
+            <p className="mt-4 text-sm text-zinc-600">
+              Already a builder?{" "}
+              <Link
+                href="/login"
+                className="font-medium text-zinc-900 hover:underline"
+              >
+                Log in
+              </Link>
+            </p>
           </div>
         </section>
       </div>
