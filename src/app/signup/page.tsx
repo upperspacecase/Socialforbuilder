@@ -17,7 +17,7 @@ export default function SignupPage({
         Create your builder account
       </h1>
       <p className="mt-1 text-sm text-zinc-600">
-        Free, no email required. Just a username.
+        Mockup mode — no password, no email. Just pick a name.
       </p>
 
       <form action={signupAction} className="card mt-6 space-y-4">
@@ -36,7 +36,7 @@ export default function SignupPage({
             name="username"
             required
             defaultValue={searchParams?.u ?? ""}
-            placeholder="ada"
+            placeholder="ada_new"
             className="input"
             autoComplete="username"
           />
@@ -59,19 +59,17 @@ export default function SignupPage({
         </div>
 
         <div>
-          <label className="label" htmlFor="password">
-            Password
+          <label className="label" htmlFor="bio">
+            Bio (optional)
           </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            minLength={8}
-            className="input"
-            autoComplete="new-password"
+          <textarea
+            id="bio"
+            name="bio"
+            rows={3}
+            maxLength={280}
+            placeholder="What are you building?"
+            className="input resize-y"
           />
-          <p className="mt-1 text-xs text-zinc-500">At least 8 characters.</p>
         </div>
 
         <button type="submit" className="btn-primary w-full">

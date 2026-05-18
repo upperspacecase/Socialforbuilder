@@ -1,12 +1,13 @@
 import Link from "next/link";
 import FollowButton from "@/components/FollowButton";
 import { getCurrentUser } from "@/lib/session";
-import { followingIdsOf, listBuilders } from "@/lib/queries";
+import { listBuilders } from "@/lib/queries";
+import { getState } from "@/lib/state";
 
 export default function BuildersPage() {
   const me = getCurrentUser();
-  const builders = listBuilders(me?.id);
-  const followingIds = me ? followingIdsOf(me.id) : new Set<number>();
+  const builders = listBuilders(me?.username);
+  const followsSet = new Set(getState().follows);
 
   return (
     <div className="space-y-4">
@@ -29,7 +30,7 @@ export default function BuildersPage() {
       ) : (
         <ul className="space-y-3">
           {builders.map((b) => (
-            <li key={b.id} className="card flex items-start justify-between gap-4">
+            <li key={b.username} className="card flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <Link
                   href={`/b/${b.username}`}
@@ -51,7 +52,7 @@ export default function BuildersPage() {
               {me && (
                 <FollowButton
                   username={b.username}
-                  isFollowing={followingIds.has(b.id)}
+                  isFollowing={followsSet.has(b.username)}
                 />
               )}
             </li>

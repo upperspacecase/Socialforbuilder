@@ -2,7 +2,8 @@ import Link from "next/link";
 import PostForm from "@/components/PostForm";
 import PostCard from "@/components/PostCard";
 import { getCurrentUser } from "@/lib/session";
-import { feedForUser, followingCount, globalFeed } from "@/lib/queries";
+import { feedFor, globalFeed } from "@/lib/queries";
+import { getState } from "@/lib/state";
 
 type SearchParams = { error?: string };
 
@@ -30,30 +31,32 @@ export default function HomePage({
             <Link href="/signup" className="btn-primary">
               Create an account
             </Link>
-            <Link href="/builders" className="btn-secondary">
-              Browse builders
+            <Link href="/login" className="btn-secondary">
+              Log in as a sample builder
+            </Link>
+            <Link href="/builders" className="btn-ghost">
+              Browse
             </Link>
           </div>
         </section>
 
-        {recent.length > 0 && (
-          <section>
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">
-              Recent activity
-            </h2>
-            <div className="space-y-3">
-              {recent.map((p) => (
-                <PostCard key={p.id} post={p} />
-              ))}
-            </div>
-          </section>
-        )}
+        <section>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">
+            Recent activity
+          </h2>
+          <div className="space-y-3">
+            {recent.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
+          </div>
+        </section>
       </div>
     );
   }
 
-  const feed = feedForUser(me.id, 50);
-  const followingN = followingCount(me.id);
+  const state = getState();
+  const feed = feedFor(me.username, state.follows);
+  const followingN = state.follows.length;
 
   return (
     <div className="space-y-6">
@@ -87,7 +90,7 @@ export default function HomePage({
             <PostCard
               key={p.id}
               post={p}
-              canDelete={p.user_id === me.id}
+              canDelete={p.is_session_post && p.author_username === me.username}
             />
           ))}
         </div>

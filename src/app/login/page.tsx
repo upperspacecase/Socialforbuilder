@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { loginAction } from "@/lib/actions";
+import { loginAction, quickLoginAction } from "@/lib/actions";
 import { getCurrentUser } from "@/lib/session";
+import { MOCK_USERS } from "@/lib/mock";
 
 type SearchParams = { error?: string; u?: string };
 
@@ -12,13 +13,15 @@ export default function LoginPage({
 }) {
   if (getCurrentUser()) redirect("/");
   return (
-    <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
-      <p className="mt-1 text-sm text-zinc-600">
-        Log in to share updates and check your feed.
-      </p>
+    <div className="mx-auto max-w-md space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
+        <p className="mt-1 text-sm text-zinc-600">
+          Log in to share updates and check your feed.
+        </p>
+      </div>
 
-      <form action={loginAction} className="card mt-6 space-y-4">
+      <form action={loginAction} className="card space-y-4">
         {searchParams?.error && (
           <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
             {searchParams.error}
@@ -34,23 +37,13 @@ export default function LoginPage({
             name="username"
             required
             defaultValue={searchParams?.u ?? ""}
+            placeholder="ada"
             className="input"
             autoComplete="username"
           />
-        </div>
-
-        <div>
-          <label className="label" htmlFor="password">
-            Password
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            className="input"
-            autoComplete="current-password"
-          />
+          <p className="mt-1 text-xs text-zinc-500">
+            Mockup mode — any username works. No password.
+          </p>
         </div>
 
         <button type="submit" className="btn-primary w-full">
@@ -64,6 +57,31 @@ export default function LoginPage({
           </Link>
         </p>
       </form>
+
+      <div className="card">
+        <h2 className="text-sm font-semibold text-zinc-800">
+          Or log in as a sample builder
+        </h2>
+        <ul className="mt-3 space-y-2">
+          {MOCK_USERS.map((u) => (
+            <li key={u.username}>
+              <form action={quickLoginAction} className="flex items-center justify-between gap-3">
+                <input type="hidden" name="username" value={u.username} />
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-zinc-900">
+                    {u.display_name}{" "}
+                    <span className="text-zinc-500">@{u.username}</span>
+                  </div>
+                  <p className="truncate text-xs text-zinc-600">{u.bio}</p>
+                </div>
+                <button type="submit" className="btn-secondary shrink-0">
+                  Log in
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

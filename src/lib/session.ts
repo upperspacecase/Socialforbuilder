@@ -1,37 +1,33 @@
-import { cookies } from "next/headers";
-import db, { UserRow } from "./db";
+import { findMockUser } from "./mock";
+import { getPersona, getState } from "./state";
 
-const COOKIE = "sfb_session";
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
-
-export type CurrentUser = Omit<UserRow, "password_hash">;
+export type CurrentUser = {
+  username: string;
+  display_name: string | null;
+  bio: string | null;
+  website: string | null;
+  isCustom: boolean;
+};
 
 export function getCurrentUser(): CurrentUser | null {
-  const token = cookies().get(COOKIE)?.value;
-  if (!token) return null;
-  const row = db
-    .prepare(
-      `SELECT u.id, u.username, u.display_name, u.bio, u.website, u.created_at
-       FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`,
-    )
-    .get(token) as CurrentUser | undefined;
-  return row ?? null;
-}
-
-export function setSessionCookie(token: string) {
-  cookies().set(COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: MAX_AGE,
-  });
-}
-
-export function clearSessionCookie() {
-  cookies().delete(COOKIE);
-}
-
-export function getSessionToken(): string | null {
-  return cookies().get(COOKIE)?.value ?? null;
+  const persona = getPersona();
+  if (!persona) return null;
+  const mock = findMockUser(persona);
+  const profile = getState().profile;
+  if (mock) {
+    return {
+      username: mock.username,
+      display_name: profile?.display_name ?? mock.display_name,
+      bio: profile?.bio ?? mock.bio,
+      website: profile?.website ?? mock.website,
+      isCustom: false,
+    };
+  }
+  return {
+    username: persona,
+    display_name: profile?.display_name ?? null,
+    bio: profile?.bio ?? null,
+    website: profile?.website ?? null,
+    isCustom: true,
+  };
 }

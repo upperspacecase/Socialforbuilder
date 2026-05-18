@@ -4,25 +4,26 @@ import PostCard from "@/components/PostCard";
 import FollowButton from "@/components/FollowButton";
 import { getCurrentUser } from "@/lib/session";
 import {
-  findUserByUsername,
   followerCount,
   followingCount,
+  getUser,
   isFollowing,
-  postsByUser,
+  postsByUsername,
 } from "@/lib/queries";
 
 type Props = { params: { username: string } };
 
 export default function ProfilePage({ params }: Props) {
-  const user = findUserByUsername(params.username.toLowerCase());
+  const username = params.username.toLowerCase();
+  const user = getUser(username);
   if (!user) notFound();
 
   const me = getCurrentUser();
-  const isMe = me?.id === user.id;
-  const posts = postsByUser(user.id);
-  const followers = followerCount(user.id);
-  const following = followingCount(user.id);
-  const youFollow = me && !isMe ? isFollowing(me.id, user.id) : false;
+  const isMe = me?.username === user.username;
+  const posts = postsByUsername(user.username);
+  const followers = followerCount(user.username);
+  const following = followingCount(user.username);
+  const youFollow = !!me && !isMe && isFollowing(user.username);
 
   return (
     <div className="space-y-6">
@@ -71,7 +72,7 @@ export default function ProfilePage({ params }: Props) {
             ) : me ? (
               <FollowButton
                 username={user.username}
-                isFollowing={!!youFollow}
+                isFollowing={youFollow}
               />
             ) : (
               <Link href="/login" className="btn-primary">
@@ -95,7 +96,11 @@ export default function ProfilePage({ params }: Props) {
         ) : (
           <div className="space-y-3">
             {posts.map((p) => (
-              <PostCard key={p.id} post={p} canDelete={isMe} />
+              <PostCard
+                key={p.id}
+                post={p}
+                canDelete={isMe && p.is_session_post}
+              />
             ))}
           </div>
         )}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FeedPost } from "@/lib/db";
+import { FeedPost } from "@/lib/queries";
 import { timeAgo } from "@/lib/time";
 import { deletePostAction } from "@/lib/actions";
 
