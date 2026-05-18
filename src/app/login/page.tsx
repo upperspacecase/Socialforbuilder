@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import Avatar from "@/components/Avatar";
 import { loginAction, quickLoginAction } from "@/lib/actions";
 import { getCurrentUser } from "@/lib/session";
 import { MOCK_USERS } from "@/lib/mock";
@@ -13,7 +14,7 @@ export default function LoginPage({
 }) {
   if (getCurrentUser()) redirect("/");
   return (
-    <div className="mx-auto max-w-md space-y-6">
+    <div className="mx-auto max-w-md space-y-5">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="mt-1 text-sm text-zinc-600">
@@ -23,7 +24,7 @@ export default function LoginPage({
 
       <form action={loginAction} className="card space-y-4">
         {searchParams?.error && (
-          <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+          <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
             {searchParams.error}
           </div>
         )}
@@ -62,19 +63,25 @@ export default function LoginPage({
         <h2 className="text-sm font-semibold text-zinc-800">
           Or log in as a sample builder
         </h2>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 divide-y divide-zinc-100">
           {MOCK_USERS.map((u) => (
-            <li key={u.username}>
-              <form action={quickLoginAction} className="flex items-center justify-between gap-3">
+            <li key={u.username} className="py-2 first:pt-0 last:pb-0">
+              <form
+                action={quickLoginAction}
+                className="flex items-center gap-3"
+              >
                 <input type="hidden" name="username" value={u.username} />
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-zinc-900">
-                    {u.display_name}{" "}
+                <Avatar username={u.username} name={u.display_name} size="md" />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm">
+                    <span className="font-semibold text-zinc-900">
+                      {u.display_name}
+                    </span>{" "}
                     <span className="text-zinc-500">@{u.username}</span>
                   </div>
                   <p className="truncate text-xs text-zinc-600">{u.bio}</p>
                 </div>
-                <button type="submit" className="btn-secondary shrink-0">
+                <button type="submit" className="btn-secondary-sm shrink-0">
                   Log in
                 </button>
               </form>

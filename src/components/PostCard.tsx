@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Avatar from "./Avatar";
+import { LinkIcon } from "./icons";
 import { FeedPost } from "@/lib/queries";
 import { timeAgo } from "@/lib/time";
 import { deletePostAction } from "@/lib/actions";
@@ -12,37 +14,41 @@ export default function PostCard({ post, canDelete }: Props) {
   const isIdea = post.kind === "idea";
   return (
     <article className="card">
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm">
-          <Link
-            href={`/b/${post.author_username}`}
-            className="font-medium text-zinc-900 hover:underline"
-          >
-            {post.author_display_name || post.author_username}
-          </Link>
-          <span className="text-zinc-500">@{post.author_username}</span>
-          <span className="text-zinc-300">·</span>
-          <span className="text-zinc-500">{timeAgo(post.created_at)}</span>
-        </div>
-        <span
-          className={
-            "badge " +
-            (isIdea
-              ? "bg-amber-100 text-amber-800"
-              : "bg-emerald-100 text-emerald-800")
-          }
+      <header className="flex items-start gap-3">
+        <Link
+          href={`/b/${post.author_username}`}
+          aria-label={post.author_username}
         >
+          <Avatar
+            username={post.author_username}
+            name={post.author_display_name}
+            size="sm"
+          />
+        </Link>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm leading-tight">
+            <Link
+              href={`/b/${post.author_username}`}
+              className="font-semibold text-zinc-900 hover:underline"
+            >
+              {post.author_display_name || post.author_username}
+            </Link>
+            <span className="text-zinc-500">@{post.author_username}</span>
+            <span className="text-zinc-300">·</span>
+            <span className="text-zinc-500">{timeAgo(post.created_at)}</span>
+          </div>
+          {post.project && (
+            <div className="mt-0.5 text-xs uppercase tracking-wide text-zinc-500">
+              {post.project}
+            </div>
+          )}
+        </div>
+        <span className={isIdea ? "badge-idea" : "badge-update"}>
           {isIdea ? "idea" : "update"}
         </span>
       </header>
 
-      {post.project && (
-        <div className="mt-2 text-xs uppercase tracking-wide text-zinc-500">
-          {post.project}
-        </div>
-      )}
-
-      <p className="mt-2 whitespace-pre-wrap text-[15px] leading-relaxed text-zinc-800">
+      <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-zinc-800">
         {post.body}
       </p>
 
@@ -51,9 +57,10 @@ export default function PostCard({ post, canDelete }: Props) {
           href={post.link}
           target="_blank"
           rel="noopener noreferrer nofollow"
-          className="mt-3 inline-block break-all text-sm text-blue-700 hover:underline"
+          className="mt-3 inline-flex items-center gap-1.5 break-all text-sm text-blue-700 hover:underline"
         >
-          {post.link}
+          <LinkIcon />
+          <span className="truncate">{post.link}</span>
         </a>
       )}
 

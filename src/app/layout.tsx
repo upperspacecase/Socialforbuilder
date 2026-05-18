@@ -1,8 +1,9 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import NavBar from "@/components/NavBar";
-import { getCurrentUser } from "@/lib/session";
+import BottomTabBar from "@/components/BottomTabBar";
 import DemoBanner from "@/components/DemoBanner";
+import { getCurrentUser } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: "Builders — share what you're making",
@@ -20,7 +21,7 @@ export default function RootLayout({
   const me = getCurrentUser();
   return (
     <html lang="en">
-      <body className="min-h-screen font-sans antialiased">
+      <body className="min-h-screen pb-24 font-sans antialiased md:pb-12">
         <DemoBanner />
         <NavBar
           me={
@@ -29,10 +30,13 @@ export default function RootLayout({
               : null
           }
         />
-        <main className="mx-auto max-w-2xl px-4 py-6">{children}</main>
-        <footer className="mx-auto max-w-2xl px-4 py-10 text-center text-xs text-zinc-500">
-          Builders · a clickable mockup. No database — your session lives in a cookie.
-        </footer>
+        <main className="mx-auto max-w-2xl px-4 py-5">{children}</main>
+        {me && (
+          <BottomTabBar
+            username={me.username}
+            displayName={me.display_name}
+          />
+        )}
       </body>
     </html>
   );

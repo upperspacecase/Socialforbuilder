@@ -2,21 +2,29 @@ import { createPostAction } from "@/lib/actions";
 
 export default function PostForm() {
   return (
-    <form action={createPostAction} className="card space-y-3">
-      <div className="flex items-center gap-3 text-sm">
-        <label className="inline-flex items-center gap-1.5">
+    <form
+      id="compose"
+      action={createPostAction}
+      className="card scroll-mt-20 space-y-3"
+    >
+      <div className="flex rounded-full bg-zinc-100 p-1 text-sm">
+        <label className="relative flex-1">
           <input
             type="radio"
             name="kind"
             value="update"
             defaultChecked
-            className="accent-emerald-600"
+            className="peer sr-only"
           />
-          <span>Project update</span>
+          <span className="block cursor-pointer rounded-full px-3 py-1.5 text-center font-medium text-zinc-600 peer-checked:bg-emerald-500 peer-checked:text-white">
+            Update
+          </span>
         </label>
-        <label className="inline-flex items-center gap-1.5">
-          <input type="radio" name="kind" value="idea" className="accent-amber-600" />
-          <span>Idea</span>
+        <label className="relative flex-1">
+          <input type="radio" name="kind" value="idea" className="peer sr-only" />
+          <span className="block cursor-pointer rounded-full px-3 py-1.5 text-center font-medium text-zinc-600 peer-checked:bg-amber-500 peer-checked:text-white">
+            Idea
+          </span>
         </label>
       </div>
 
@@ -31,7 +39,7 @@ export default function PostForm() {
         name="body"
         required
         rows={4}
-        maxLength={2000}
+        maxLength={1000}
         placeholder="What did you ship today? What are you noodling on?"
         className="input resize-y"
       />
@@ -46,7 +54,7 @@ export default function PostForm() {
 
       <div className="flex justify-end">
         <button type="submit" className="btn-primary">
-          Share
+          Post
         </button>
       </div>
     </form>
